@@ -66,12 +66,7 @@ public class SchedulingAssignment {
                 Comparator.comparingInt((Process p) -> p.burstTime)
                         .thenComparingInt(p -> p.originalOrder));
 
-        int currentTime = 0;
-        for (Process process : processes) {
-            process.waitingTime = currentTime;
-            process.turnaroundTime = process.waitingTime + process.burstTime;
-            currentTime += process.burstTime;
-        }
+        calculateFCFS(processes);
     }
 
     static void printResults(String algorithmName, Process[] processes) {
